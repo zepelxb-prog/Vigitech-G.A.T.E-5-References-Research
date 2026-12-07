@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G.A.T.E · References</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#16202e;--muted:#5b6778;--line:#e1e5eb;--accent:#0f5fd7;--accent-soft:#e6efff;--rfid:#0f5fd7;--qr:#0a8a5b;--data:#a85a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#171e28;--text:#e8edf4;--muted:#9aa6b6;--line:#273140;--accent:#6aa5ff;--accent-soft:#1c2b44;--rfid:#6aa5ff;--qr:#4fd1a0;--data:#f0a95a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#171e28;--text:#e8edf4;--muted:#9aa6b6;--line:#273140;--accent:#6aa5ff;--accent-soft:#1c2b44;--rfid:#6aa5ff;--qr:#4fd1a0;--data:#f0a95a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:2}
+button,input,select{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.4}
+header{padding:56px 20px 32px;text-align:center;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12pt;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{margin:.3em 0 .2em;font-size:clamp(24pt,5vw,32pt);line-height:1.3}
+header p{margin:0 auto;max-width:600px;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:24px 20px 64px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+input[type=search],select{color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+input[type=search]{flex:1 1 220px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{cursor:pointer;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 16px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--muted);margin:8px 0 16px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li.ref{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px;border-left:4px solid var(--c,var(--accent))}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}
+.tag{font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0 12px;line-height:1.6}
+.title{font-size:12pt;font-weight:700;margin:0}
+.authors{color:var(--muted);margin:0}
+.cite{margin:0 0 8px;padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}.cite a{color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{text-decoration:none;cursor:pointer;color:var(--accent);background:var(--accent-soft);border:0;border-radius:8px;padding:4px 14px}
+.btn:hover{filter:brightness(.96)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{text-align:center;color:var(--muted);padding:0 20px 32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Research Project</div>
+  <h1>References</h1>
+  <p>Literature on RFID-based student attendance systems, collected for the G.A.T.E research prototype.</p>
+</header>
+<main>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search author, title, year…" aria-label="Search references">
+    <select id="sort" aria-label="Sort references">
+      <option value="author">Sort: Author (A–Z)</option>
+      <option value="new">Sort: Newest first</option>
+      <option value="old">Sort: Oldest first</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+  <ol id="list"></ol>
+</main>
+<footer>Citations in APA 7th edition format.</footer>
+<script>
+var REFS=[
+{a:"Chatterjee, S., & Babu, V. R.",y:2026,t:"Student attendance system using RFID.",v:"International Journal of Emerging Science and Engineering, 14(5), 16–18.",l:"https://doi.org/10.35940/ijese.E1081.14050426",g:"RFID"},
+{a:"Chunarkar, K., Maheshkar, S., & Patil, A.",y:2023,t:"RFID attendance system.",v:"International Journal of Advanced Research in Science, Communication and Technology, 3(1), 466–471.",l:"https://doi.org/10.48175/IJARSCT-14067",g:"RFID"},
+{a:"Kumari, K., Shaw, G., Sukul, D., Majumdar, A., & Ghosal, A.",y:2026,t:"RFID-based smart attendance management systems using IoT and cloud platforms.",v:"International Journal for Research in Applied Science & Engineering Technology, 14(5), 1826–1831.",l:"https://doi.org/10.22214/ijraset.2026.82826",g:"RFID"},
+{a:"Shaq, K., & Bibi, S.",y:2023,t:"IoT based smart attendance system using RFID: A systematic literature review.",v:"arXiv.",l:"https://doi.org/10.48550/arXiv.2308.02591",g:"RFID"},
+{a:"Sharma, S., Monika, S., Prasad, S. V. S., Dasari, K., & Kamaganikuntla, S.",y:2022,t:"RFID based low cost attendance recording and proxy avoidance system.",v:"2022 International Conference on Advancements in Smart, Secure and Intelligent Computing (ASSIC), 1–5.",l:"https://doi.org/10.1109/assic55218.2022.10088295",g:"RFID"}
+];
+var COLORS={"RFID":"var(--rfid)","QR Code":"var(--qr)","Data & ML":"var(--data)"};
+var tag="All",$=function(i){return document.getElementById(i)};
+function el(n,c,t){var e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;return e}
+function apa(r){return r.a+" ("+r.y+"). "+r.t+" "+r.v+" "+r.l}
+function chips(){
+  var box=$("chips");box.textContent="";
+  [].forEach(function(n){
+    var c=el("button","chip",n);c.type="button";c.setAttribute("aria-pressed",String(n===tag));
+    c.onclick=function(){tag=n;chips();render()};box.appendChild(c)});
+}
+function render(){
+  var q=$("q").value.trim().toLowerCase(),s=$("sort").value;
+  var out=REFS.filter(function(r){
+    return (tag==="All"||r.g===tag)&&(!q||(r.a+" "+r.y+" "+r.t+" "+r.v).toLowerCase().indexOf(q)>-1)});
+  out.sort(function(a,b){return s==="new"?b.y-a.y:s==="old"?a.y-b.y:a.a.localeCompare(b.a)});
+  var ol=$("list");ol.textContent="";
+  $("count").textContent=out.length+" of "+REFS.length+" references";
+  if(!out.length){ol.appendChild(el("li","empty","No references match your search."));return}
+  out.forEach(function(r){
+    var li=el("li","ref");li.style.setProperty("--c",COLORS[r.g]);
+    var m=el("div","meta");m.appendChild(el("span","tag",r.g));
+    li.appendChild(m);
+    var p=el("p","cite");
+    p.appendChild(document.createTextNode(r.a+" ("+r.y+"). "+r.t+" "));
+    var mm=r.v.match(/^(.*?)(, \d.*)$/);
+    if(mm){p.appendChild(el("i","",mm[1]));p.appendChild(document.createTextNode(mm[2]+" "))}
+    else if(r.v==="arXiv."){p.appendChild(el("i","","arXiv"));p.appendChild(document.createTextNode(". "))}
+    else p.appendChild(document.createTextNode(r.v+" "));
+    var dl=el("a","",r.l);dl.href=r.l;dl.target="_blank";dl.rel="noopener noreferrer";p.appendChild(dl);
+    li.appendChild(p);
+    var ac=el("div","actions");
+    var a=el("a","btn","Open source ↗");a.href=r.l;a.target="_blank";a.rel="noopener noreferrer";ac.appendChild(a);
+    var b=el("button","btn","Copy citation");b.type="button";
+    b.onclick=function(){
+      var done=function(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy citation"},1500)};
+      try{navigator.clipboard.writeText(apa(r)).then(done,function(){b.textContent="Copy unavailable"})}
+      catch(e){b.textContent="Copy unavailable"}};
+    ac.appendChild(b);li.appendChild(ac);ol.appendChild(li);
+  });
+}
+$("q").addEventListener("input",render);$("sort").addEventListener("change",render);
+chips();render();
+</script>
+</body>
+</html>
